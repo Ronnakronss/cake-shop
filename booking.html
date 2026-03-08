@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จองคิวโอมากาเสะ — Sweet Layers ร้านขนมเค้ก</title>
+  <meta name="description" content="จองคิวโอมากาเสะเค้กกับ Sweet Layers เลือกเซ็ตเค้กคลาสสิกหรือเค้กผสมขนมเพชรบุรี กรอกข้อมูลและเลือกวันที่สะดวก">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sweetlayers.com/booking">
+  
+  <meta property="og:title" content="จองคิวโอมากาเสะ — Sweet Layers">
+  <meta property="og:description" content="จองคิวโอมากาเสะเค้ก เลือกเซ็ตและวันที่สะดวก">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sweetlayers.com/booking">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar" aria-label="เมนูหลัก">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-brand" aria-label="กลับหน้าหลัก Sweet Layers">
+          <span class="brand-icon" aria-hidden="true">🍰</span>
+          <span>Sweet Layers</span>
+        </a>
+        <a href="index.html" class="booking-close" title="ปิด" aria-label="กลับหน้าหลัก">✕</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="booking-page" aria-labelledby="booking-heading">
+      <div class="booking-container animate-fadeInUp">
+        <div class="booking-header">
+          <h1 id="booking-heading">จองคิวโอมากาเสะ</h1>
+          <p>เลือกเซ็ตเค้กโอมากาเสะที่คุณชื่นชอบ แล้วจองคิวได้เลย</p>
+        </div>
+
+        <form id="booking-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="fullname">
+              <span class="label-icon">👤</span> ชื่อ-นามสกุล
+            </label>
+            <input type="text" id="fullname" name="fullname" class="form-control" placeholder="กรุณากรอกชื่อ-นามสกุล" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="phone">
+              <span class="label-icon">📞</span> เบอร์โทรศัพท์
+            </label>
+            <input type="tel" id="phone" name="phone" class="form-control" placeholder="0xxxxxxxxx" required autocomplete="tel" maxlength="10" inputmode="numeric" pattern="[0-9]{10}">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="course">
+              <span class="label-icon">🍰</span> เลือกเซ็ตโอมากาเสะ
+            </label>
+            <select id="course" name="course" class="form-control" required>
+              <option value="" disabled selected>เลือกเซ็ตเค้กโอมากาเสะ</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="booking-date">
+              <span class="label-icon">📅</span> วันที่ต้องการ
+            </label>
+            <input type="date" id="booking-date" name="date" class="form-control" required>
+            <div id="date-status" class="date-status-msg" style="display:none;"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-confirm-booking">
+            ยืนยันการจอง →
+          </button>
+
+          <div class="form-footer">
+            <p>การจองถือว่าคุณยอมรับ <a href="#">ข้อกำหนดการใช้งาน</a> และ <a href="#">นโยบายความเป็นส่วนตัว</a></p>
+            <p>สามารถยกเลิกได้ล่วงหน้า 24 ชั่วโมงก่อนวันนัดรับ</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (async () => {
+      try {
+        await initBookingForm();
+        console.log('✅ Booking page loaded');
+      } catch (e) {
+        console.error('❌ Booking init error:', e);
+      }
+    })();
+  </script>
+</body>
+</html>

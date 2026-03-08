@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แดชบอร์ดแอดมิน — Sweet Layers</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="เมนูแอดมิน">
+      <div class="sidebar-brand">
+        <span class="brand-icon" aria-hidden="true">🍰</span>
+        <div class="brand-info">
+          <h3>Sweet Layers</h3>
+          <span>ADMIN PANEL</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="active" id="nav-bookings">
+          <span class="nav-icon">📋</span> รายการจอง
+        </a>
+        <a href="#" id="nav-calendar">
+          <span class="nav-icon">📅</span> มุมมองปฏิทิน
+        </a>
+        <a href="#" id="nav-settings">
+          <span class="nav-icon">⚙️</span> ตั้งค่า
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" aria-label="เนื้อหาหลักแดชบอร์ด">
+      <div class="admin-topbar">
+        <h1>ภาพรวมแดชบอร์ด</h1>
+        <div class="admin-topbar-actions">
+          <button class="icon-btn" title="การแจ้งเตือน" aria-label="การแจ้งเตือน" id="btn-notifications">🔔</button>
+          <button class="btn btn-primary btn-sm" id="btn-new-workshop" onclick="openNewWorkshopModal()">
+            + เซ็ตโอมากาเสะใหม่
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">ยอดจองเดือนนี้</div>
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-change positive" id="stat-change">↑ เพิ่มขึ้นจากเดือนก่อน</div>
+          </div>
+          <div class="stat-icon pink" aria-hidden="true">📊</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">เซ็ตโอมากาเสะที่เปิดขาย</div>
+            <div class="stat-value" id="stat-workshops">0</div>
+            <div class="stat-change positive" id="stat-next">ถัดไป: -</div>
+          </div>
+          <div class="stat-icon purple" aria-hidden="true">🍰</div>
+        </div>
+      </div>
+
+      <!-- Recent Bookings -->
+      <section class="bookings-section" aria-labelledby="bookings-heading">
+        <div class="bookings-header">
+          <h2 id="bookings-heading">รายการจองล่าสุด</h2>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-bookings" placeholder="ค้นหารายการจอง..." aria-label="ค้นหารายการจอง">
+          </div>
+        </div>
+
+        <table class="bookings-table" id="bookings-table">
+          <thead>
+            <tr>
+              <th>ชื่อ</th>
+              <th>เบอร์โทร</th>
+              <th>วันที่</th>
+              <th>เซ็ตโอมากาเสะ</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+
+        <div class="bookings-pagination">
+          <span id="pagination-info">แสดง 0 จาก 0 รายการ</span>
+          <div class="pagination-btns">
+            <button id="btn-prev" aria-label="หน้าก่อน" onclick="prevPage()">‹</button>
+            <button id="btn-next" aria-label="หน้าถัดไป" onclick="nextPage()">›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calendar View (hidden by default) -->
+      <section class="calendar-section" id="calendar-section" style="display:none;" aria-labelledby="calendar-heading">
+        <div class="calendar-container">
+          <!-- Calendar Header -->
+          <div class="calendar-header">
+            <h2 id="calendar-heading">📅 มุมมองปฏิทิน</h2>
+            <div class="calendar-nav">
+              <button class="cal-nav-btn" id="cal-prev" onclick="calPrevMonth()" aria-label="เดือนก่อน">‹</button>
+              <span class="cal-month-label" id="cal-month-label">มีนาคม 2026</span>
+              <button class="cal-nav-btn" id="cal-next" onclick="calNextMonth()" aria-label="เดือนถัดไป">›</button>
+              <button class="btn btn-outline btn-sm" onclick="calGoToday()" style="margin-left:12px;">วันนี้</button>
+            </div>
+          </div>
+
+          <div class="calendar-body-wrapper">
+            <!-- Calendar Grid -->
+            <div class="calendar-grid-wrapper">
+              <div class="calendar-weekdays">
+                <div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
+              </div>
+              <div class="calendar-grid" id="calendar-grid">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Day Detail Panel -->
+            <div class="calendar-detail" id="calendar-detail">
+              <div class="detail-header">
+                <h3 id="cal-detail-date">เลือกวันที่</h3>
+                <span class="detail-count" id="cal-detail-count"></span>
+              </div>
+              <div class="detail-list" id="cal-detail-list">
+                <div class="detail-empty">
+                  <span>📅</span>
+                  <p>คลิกที่วันในปฏิทินเพื่อดูรายการจอง</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendar Legend -->
+          <div class="calendar-legend">
+            <div class="legend-item"><span class="legend-dot available"></span> ว่าง</div>
+            <div class="legend-item"><span class="legend-dot partial"></span> มีการจอง</div>
+            <div class="legend-item"><span class="legend-dot full"></span> เต็ม</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings View (hidden by default) -->
+      <section class="settings-section" id="settings-section" style="display:none;">
+        <div class="settings-container">
+          <h2>⚙️ ตั้งค่า</h2>
+          <div class="settings-card">
+            <h3>ข้อมูลแอดมิน</h3>
+            <p style="color:var(--text-muted);margin-bottom:16px;">จัดการบัญชีผู้ดูแลระบบ</p>
+            <button class="btn btn-outline btn-sm" onclick="adminLogout()">🚪 ออกจากระบบ</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- New Omakase Set Modal -->
+  <div class="modal-overlay" id="workshop-modal">
+    <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">เพิ่มเซ็ตโอมากาเสะใหม่</h2>
+        <button class="modal-close" onclick="closeNewWorkshopModal()" aria-label="ปิด">✕</button>
+      </div>
+      <form id="new-workshop-form">
+        <div class="form-group">
+          <label class="form-label" for="ws-title">
+            <span class="label-icon">📝</span> ชื่อเซ็ต
+          </label>
+          <input type="text" id="ws-title" class="form-control" placeholder="เช่น เค้กโอมากาเสะ ช็อกโกแลต" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ws-price">
+            <span class="label-icon">💰</span> ราคา (บาท)
+          </label>
+          <input type="number" id="ws-price" class="form-control" placeholder="1290" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ws-desc">
+            <span class="label-icon">📋</span> รายละเอียด
+          </label>
+          <textarea id="ws-desc" class="form-control" rows="3" placeholder="รายละเอียดเซ็ตโอมากาเสะ..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ws-duration">
+            <span class="label-icon">⏱️</span> ระยะเวลา
+          </label>
+          <input type="text" id="ws-duration" class="form-control" placeholder="1.5 ชั่วโมง" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ws-max">
+            <span class="label-icon">👥</span> จำนวนที่นั่งสูงสุด
+          </label>
+          <input type="number" id="ws-max" class="form-control" placeholder="12" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ws-level">
+            <span class="label-icon">📊</span> ระดับ
+          </label>
+          <select id="ws-level" class="form-control" required>
+            <option value="แนะนำ">แนะนำ</option>
+            <option value="ซิกเนเจอร์">ซิกเนเจอร์</option>
+            <option value="พรีเมียม">พรีเมียม</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeNewWorkshopModal()">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกเซ็ตโอมากาเสะ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Booking Modal -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal" role="dialog" aria-labelledby="edit-modal-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="edit-modal-title">แก้ไขรายการจอง</h2>
+        <button class="modal-close" onclick="closeEditModal()" aria-label="ปิด">✕</button>
+      </div>
+      <form id="edit-booking-form">
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label class="form-label" for="edit-name">
+            <span class="label-icon">👤</span> ชื่อ-นามสกุล
+          </label>
+          <input type="text" id="edit-name" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-phone">
+            <span class="label-icon">📞</span> เบอร์โทร
+          </label>
+          <input type="tel" id="edit-phone" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-course">
+            <span class="label-icon">🍰</span> เซ็ตโอมากาเสะ
+          </label>
+          <select id="edit-course" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-date">
+            <span class="label-icon">📅</span> วันที่
+          </label>
+          <input type="date" id="edit-date" class="form-control" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeEditModal()">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกการแก้ไข</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    (async () => {
+      try {
+        checkAdminAuth();
+        await initDashboard();
+        console.log('✅ Dashboard loaded');
+      } catch(e) { console.error('❌ Dashboard error:', e); }
+    })();
+  </script>
+</body>
+</html>

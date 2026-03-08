@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>วันที่เต็มแล้ว — Sweet Layers ร้านขนมเค้ก</title>
+  <meta name="description" content="วันที่คุณเลือกเต็มแล้ว ดูวันที่ว่างอื่นๆ สำหรับโอมากาเสะเค้กของ Sweet Layers">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="fullbooked-page">
+    <div class="fullbooked-wrapper animate-fadeInUp">
+      <!-- Header Bar -->
+      <div class="fullbooked-header-bar">
+        <a href="index.html" class="navbar-brand" aria-label="กลับหน้าหลัก">
+          <span class="brand-icon" aria-hidden="true">🍰</span>
+          <span>Sweet Layers</span>
+        </a>
+        <a href="index.html" class="booking-close" title="ปิด" aria-label="กลับหน้าหลัก">✕</a>
+      </div>
+
+      <!-- Body -->
+      <main>
+        <div class="fullbooked-body" aria-labelledby="fullbooked-heading">
+          <div class="fullbooked-icon" aria-hidden="true">📅</div>
+          <h1 id="fullbooked-heading">วันที่เต็มแล้ว</h1>
+          <p class="subtitle">
+            ขออภัย วันที่คุณเลือกสำหรับ 
+            <a href="#" id="course-name-link">เค้กโอมากาเสะ คลาสสิก</a> 
+            เต็มแล้วในขณะนี้
+          </p>
+
+          <!-- Next Available Slot -->
+          <div class="next-slot-card">
+            <img src="images/omakase-regular.png" alt="ภาพเซ็ต" id="slot-image" loading="lazy">
+            <div>
+              <div class="slot-label">วันที่ว่างถัดไป</div>
+              <div class="slot-date" id="next-slot-date">22 มีนาคม 2026 • 14:00 น.</div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="fullbooked-actions">
+            <a href="booking.html" class="btn btn-primary btn-block">
+              📅 ดูวันที่ว่างอื่นๆ
+            </a>
+            <a href="index.html" class="btn btn-outline btn-block">
+              ← กลับหน้าเมนูโอมากาเสะ
+            </a>
+          </div>
+
+          <div class="fullbooked-footer">
+            <p>ต้องการความช่วยเหลือ? <a href="#">ลงทะเบียนรอคิว (Waitlist)</a></p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer Bar -->
+      <div class="page-footer-bar">
+        <div class="page-footer-social">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="YouTube">🎬</a>
+        </div>
+        <p>© 2026 Sweet Layers</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (async () => {
+      try { await renderFullyBookedPage(); } catch(e) { console.error(e); }
+    })();
+  </script>
+</body>
+</html>

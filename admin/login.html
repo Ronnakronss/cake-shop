@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบแอดมิน — Sweet Layers</title>
+  <meta name="description" content="เข้าสู่ระบบแอดมินสำหรับจัดการร้านขนมเค้กและรายการจอง Sweet Layers">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="admin-login-page">
+    <!-- Left Visual Side -->
+    <div class="admin-login-visual">
+      <img src="../images/hero-banner.png" alt="Sweet Layers ร้านขนมเค้ก" loading="eager">
+      <div class="visual-content animate-fadeInUp">
+        <h2>ขนมเค้ก<br><span>สไตล์โอมากาเสะ</span></h2>
+        <p>ศูนย์กลางสำหรับจัดการร้านขนมเค้ก รายการจอง และเมนูโอมากาเสะ</p>
+      </div>
+    </div>
+
+    <!-- Right Form Side -->
+    <div class="admin-login-form-side">
+      <div class="admin-login-box animate-fadeInUp">
+        <h1>เข้าสู่ระบบแอดมิน</h1>
+        <p class="login-subtitle">ยินดีต้อนรับกลับสู่แดชบอร์ดของ Sweet Layers</p>
+
+        <form id="admin-login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="admin-email">
+              <span class="label-icon">✉️</span> อีเมล
+            </label>
+            <input type="email" id="admin-email" name="email" class="form-control" placeholder="admin@sweetlayers.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="admin-password">
+              <span class="label-icon">🔒</span> รหัสผ่าน
+            </label>
+            <input type="password" id="admin-password" name="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+
+          <div class="login-extras">
+            <label>
+              <input type="checkbox" id="remember-me"> จดจำการเข้าสู่ระบบ 30 วัน
+            </label>
+            <a href="#">ลืมรหัสผ่าน?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-admin-login">
+            เข้าสู่ระบบ →
+          </button>
+        </form>
+
+        <div class="login-footer-text">
+          <p>การเข้าถึงโดยไม่ได้รับอนุญาตเป็นสิ่งต้องห้าม กิจกรรมทั้งหมดจะถูกบันทึกและตรวจสอบเพื่อความปลอดภัย</p>
+          <p style="margin-top:8px;">
+            <a href="#">นโยบายความปลอดภัย</a> · <a href="#">ฝ่ายสนับสนุนด้านเทคนิค</a>
+          </p>
+        </div>
+
+        <div class="login-page-footer">
+          <p>© 2026 Sweet Layers. สงวนลิขสิทธิ์. ร้านขนมเค้กโอมากาเสะ.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    try { initAdminLogin(); } catch(e) { console.error(e); }
+  </script>
+</body>
+</html>
